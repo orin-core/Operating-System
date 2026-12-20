@@ -1,3 +1,5 @@
 #include "declerations.h"
 
-int Main() {}
+int Main() {
+
+}

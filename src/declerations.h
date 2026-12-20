@@ -78,7 +78,7 @@ typedef struct efiSimpleTextOutput {
 	u64 (*SetAttribute)			(struct efiSimpleTextOutput* This, u64 Attribute);
 	u64 (*ClearScreen)			(struct efiSimpleTextOutput* This);
 	u64 (*SetCursorPosition)	(struct efiSimpleTextOutput* This, u64 Column, u64	Row);
-	u64 (*EnableCursor)			(struct efiSimpleTextOutput* This, u8 Visibile);
+	u64 (*EnableCursor)			(struct efiSimpleTextOutput* This, u8 Visible);
 	efiTextOutMode* Mode;
 } efiSimpleTextOutput;
 
@@ -162,8 +162,8 @@ typedef struct efiSystemTable {
 	ptr StandardErrorHandle;
 	efiSimpleTextOutput* StdErr;
 
-	efiRuntimeServices RuntimeServices;
-	efiBootServices BootServices;
+	efiRuntimeServices* RuntimeServices;
+	efiBootServices* BootServices;
 
 	u64 NumberOfTableEntries;
 	

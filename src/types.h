@@ -2,7 +2,9 @@
 #define EFI_TYPE_DECLERATIONS
 
 #define NULL 0
-#define nullptr (void*)0
+#define Nullptr (void*)0
+#define true 1
+#define false 0
 
 typedef void nul;
 typedef signed char				i8;

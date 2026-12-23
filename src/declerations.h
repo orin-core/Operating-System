@@ -87,7 +87,7 @@ typedef struct efiRuntimeServices {
 	u64 (*GetTime)					(efiTime* Time,	efiTimeCaps* Caps);
 	u64 (*SetTime)					(efiTime* Time);
 	u64 (*GetWakeupTime)			(u8ptr Enabled,u8ptr Pending, efiTime* Time);
-	u64 (*SetWakeupTime)			(u8ptr Enable,	efiTime* Time);
+	u64 (*SetWakeupTime)			(u8 Enable,	efiTime* Time);
 	u64 (*SetVirtualAddressMap)		(u64 MapSize,u64 DescSize, u32 DescVersion, efiMemoryDescriptor* VirtualMap);
 	u64 (*ConvertPointer)			(u64 DebugDisposition, addr Address);
 	u64 (*GetVariable)				(u16ptr Name, efiGuid* Vendor, u32ptr Attributes, u64ptr DataSize, ptr Data);
@@ -107,7 +107,7 @@ typedef struct efiBootServices {
 	ptr RestoreTPL;
 	u64 (*AllocatePages)(u32 Type, u32 MemoryType, u64 Pages, u64ptr Memory);
 	u64 (*FreePages)(u64 Memory, u64 Pages);
-	u64 (*GetMemoryMap)(u64ptr MapSize, efiMemoryDescriptor* Map, u64ptr MapKey, u64ptr DescSize, u64ptr DescVersion);
+	u64 (*GetMemoryMap)(u64ptr MapSize, efiMemoryDescriptor* Map, u64ptr MapKey, u64ptr DescSize, u32ptr DescVersion);
 	u64 (*AllocatePool)(u32 MemoryType, u64 Size, addr Buffer);
 	u64 (*FreePool)(addr Buffer);
 	ptr CreateEvent;
@@ -129,7 +129,7 @@ typedef struct efiBootServices {
 	ptr StartImage;
 	ptr Exit;
 	ptr UnloadImage;
-	u64 (*ExitBootServices)(efiImageHandle* ImageHandle, u64 MapKey);
+	u64 (*ExitBootServices)(ptr ImageHandle, u64 MapKey);
 	ptr GetNextMonotonicCount;
 	u64 (*Stall)(u64 MicroSeconds);
 	u64 (*SetWatchdogTimer) (u64 Timeout, u64 Code, u64 DataSize, u16ptr Data);
@@ -149,7 +149,7 @@ typedef struct efiBootServices {
 } efiBootServices;
 
 typedef struct efiSystemTable {
-	efiTableHeader* Header;
+	efiTableHeader Header;
 	u16* FirmwareVendor;
 	u32 FirmwareRevision;
 

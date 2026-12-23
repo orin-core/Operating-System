@@ -19,8 +19,7 @@ _start:
 .global EFISystemTable
 .global EFIImageHandle
 
-EFISystemTable:
-	.quad 0
+# .comm thing, size, alignment
 
-EFIImageHandle:
-	.quad 0
+.comm EFISystemTable, 8
+.comm EFIImageHandle, 8
